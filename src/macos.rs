@@ -110,4 +110,13 @@ mod tests {
         assert!(os_info.version.is_some());
         assert!(os_info.name.is_some());
     }
+
+    #[test]
+    fn test_os_name_maps_macos_26_to_tahoe() {
+        let version = Some(OsVersion {
+            major: 26,
+            minor: Some(0),
+        });
+        assert_eq!(os_name(&version).as_deref(), Some("Tahoe"));
+    }
 }
