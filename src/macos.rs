@@ -27,6 +27,7 @@ fn os_name(version: &Option<OsVersion>) -> Option<String> {
     let version = version.as_ref()?;
 
     let name = match (version.major, version.minor) {
+        (26, _) => "Tahoe",
         (15, _) => "Sequoia",
         (14, _) => "Sonoma",
         (13, _) => "Ventura",
