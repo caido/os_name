@@ -27,6 +27,7 @@ fn os_name(version: &Option<OsVersion>) -> Option<String> {
     let version = version.as_ref()?;
 
     let name = match (version.major, version.minor) {
+        (27, _) => "Golden Gate",
         (26, _) => "Tahoe",
         (15, _) => "Sequoia",
         (14, _) => "Sonoma",
@@ -118,5 +119,14 @@ mod tests {
             minor: Some(0),
         });
         assert_eq!(os_name(&version).as_deref(), Some("Tahoe"));
+    }
+
+    #[test]
+    fn test_os_name_maps_macos_27_to_golden_gate() {
+        let version = Some(OsVersion {
+            major: 27,
+            minor: Some(0),
+        });
+        assert_eq!(os_name(&version).as_deref(), Some("Golden Gate"));
     }
 }
